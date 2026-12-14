@@ -6,8 +6,9 @@ import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { Menu, X } from "lucide-react";
 
-export function Navbar() {
+export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
   const pathname = usePathname();
+  const isLightTop = variant === "light";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -42,7 +43,7 @@ export function Navbar() {
   const navLinks = [
     { label: "home", href: "/" },
     { label: "about", href: "/about" },
-    { label: "portfolio", href: "/#portfolio" },
+    { label: "portfolio", href: "/portfolio" },
     { label: "inquire", href: "/#inquire" },
     { label: "our approach", href: "/#approach" },
   ];
@@ -53,6 +54,9 @@ export function Navbar() {
     }
     if (href === "/about") {
       return pathname === "/about" || pathname.startsWith("/about");
+    }
+    if (href === "/portfolio") {
+      return pathname === "/portfolio" || pathname.startsWith("/portfolio/");
     }
     return false;
   };
@@ -81,7 +85,9 @@ export function Navbar() {
           aria-label={`${siteConfig.name} - Home`}
         >
           <span
-            className={`font-faraz text-white select-none whitespace-nowrap transition-all duration-300 ${
+            className={`font-faraz select-none whitespace-nowrap transition-all duration-300 ${
+              isLightTop && !isScrolled ? "text-black" : "text-white"
+            } ${
               isScrolled
                 ? "text-[28px] sm:text-[34px] md:text-[38px]"
                 : "text-[36px] sm:text-[42px] md:text-[50px]"
@@ -97,10 +103,10 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop Menu: Horizontal line when scrolled, vertical stack at Section 1 (Hero) */}
+        {/* Desktop Menu: Horizontal line when scrolled (or on light detail pages), vertical stack at hero */}
         <nav
           className={`hidden md:flex transition-all duration-300 ${
-            isScrolled
+            isScrolled || isLightTop
               ? "flex-row items-center space-x-7 lg:space-x-9 text-left"
               : "flex-col items-end space-y-2.5 text-right"
           }`}
@@ -108,12 +114,17 @@ export function Navbar() {
         >
           {navLinks.map((link) => {
             const active = isLinkActive(link.href);
+            const useDarkText = isLightTop && !isScrolled;
             return (
               <a
                 key={link.label}
                 href={link.href}
-                className={`text-[13px] tracking-[2.4px] uppercase transition-all duration-200 hover:text-white ${
-                  active
+                className={`text-[13px] tracking-[2.4px] uppercase transition-all duration-200 ${
+                  useDarkText
+                    ? active
+                      ? "font-bold text-black opacity-100"
+                      : "font-normal text-black/75 hover:text-black"
+                    : active
                     ? "font-bold text-white opacity-100"
                     : "font-normal text-white/75 hover:text-white"
                 }`}
@@ -128,7 +139,11 @@ export function Navbar() {
         <div className="md:hidden">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-white hover:text-white/80 focus:outline-none"
+            className={`p-2 focus:outline-none ${
+              isLightTop && !isScrolled
+                ? "text-black hover:text-black/80"
+                : "text-white hover:text-white/80"
+            }`}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
           >

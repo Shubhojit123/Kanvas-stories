@@ -1,8 +1,8 @@
 import { siteConfig } from "@/config/site";
 
-export function CtaSection() {
+export function CtaSection({ bgClassName = "bg-[#efefef]" }: { bgClassName?: string }) {
   return (
-    <section id="inquire" className="py-24 sm:py-32 bg-[#efefef] text-center">
+    <section id="inquire" className={`py-24 sm:py-32 ${bgClassName} text-center`}>
       <div className="max-w-4xl mx-auto px-6">
         {/* Eyebrow */}
         <p className="font-sans text-[13px] sm:text-[14px] font-medium tracking-[2.4px] uppercase text-black mb-4">

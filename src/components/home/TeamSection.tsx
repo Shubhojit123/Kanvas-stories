@@ -25,7 +25,7 @@ export function TeamSection() {
           {/* Portfolio Button */}
           <div className="pt-2">
             <a
-              href="#portfolio"
+              href="/portfolio"
               className="inline-flex items-center justify-center px-8 py-3.5 border border-black text-black text-[13px] sm:text-[14px] uppercase tracking-[2.4px] font-normal hover:bg-black hover:text-white transition-colors duration-300"
             >
               view portfolio

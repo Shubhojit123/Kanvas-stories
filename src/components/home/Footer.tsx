@@ -5,7 +5,7 @@ export function Footer() {
   const footerLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
-    { label: "Portfolio", href: "/#portfolio" },
+    { label: "Portfolio", href: "/portfolio" },
     { label: "Our Approach", href: "/#approach" },
     { label: "Testimonials", href: "/#testimonials" },
     { label: "Inquire", href: "/#inquire" },

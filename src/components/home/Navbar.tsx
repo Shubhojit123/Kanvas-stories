@@ -45,7 +45,6 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
     { label: "about", href: "/about" },
     { label: "portfolio", href: "/portfolio" },
     { label: "inquire", href: "/inquire" },
-    { label: "our approach", href: "/#approach" },
   ];
 
   const isLinkActive = (href: string) => {

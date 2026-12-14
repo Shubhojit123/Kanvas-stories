@@ -39,7 +39,7 @@ export function HeroSection() {
             <img
               src="/assets/arrow-down.svg"
               alt="Scroll down indicator"
-              className="w-9 h-9"
+              className="w-9 h-9 rotate-90"
             />
           </a>
         </div>

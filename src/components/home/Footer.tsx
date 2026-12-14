@@ -8,7 +8,7 @@ export function Footer() {
     { label: "Portfolio", href: "/portfolio" },
     { label: "Our Approach", href: "/#approach" },
     { label: "Testimonials", href: "/#testimonials" },
-    { label: "Inquire", href: "/#inquire" },
+    { label: "Inquire", href: "/inquire" },
     { label: "T&C", href: "#terms" },
   ];
 

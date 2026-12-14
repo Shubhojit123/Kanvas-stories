@@ -44,7 +44,7 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
     { label: "home", href: "/" },
     { label: "about", href: "/about" },
     { label: "portfolio", href: "/portfolio" },
-    { label: "inquire", href: "/#inquire" },
+    { label: "inquire", href: "/inquire" },
     { label: "our approach", href: "/#approach" },
   ];
 
@@ -58,6 +58,9 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
     if (href === "/portfolio") {
       return pathname === "/portfolio" || pathname.startsWith("/portfolio/");
     }
+    if (href === "/inquire") {
+      return pathname === "/inquire" || pathname.startsWith("/inquire/");
+    }
     return false;
   };
 
@@ -70,6 +73,8 @@ export function Navbar({ variant = "dark" }: { variant?: "dark" | "light" }) {
       } ${
         isScrolled
           ? "bg-black/40 backdrop-blur-md py-3.5 sm:py-4 shadow-2xl border-b border-white/10"
+          : pathname.startsWith("/inquire")
+          ? "bg-transparent pt-8 sm:pt-10 lg:pt-12 pb-6"
           : "bg-transparent py-6 sm:py-8"
       }`}
     >

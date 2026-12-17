@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { weddings, type WeddingPortfolioItem } from "@/data/weddings";
 
 function WeddingCard({ wedding }: { wedding: WeddingPortfolioItem }) {
@@ -29,16 +30,14 @@ function WeddingCard({ wedding }: { wedding: WeddingPortfolioItem }) {
         {wedding.description}
       </p>
 
-      {/* Disabled View Wedding Button */}
+      {/* Active View Wedding Button */}
       <div>
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="inline-flex items-center justify-center w-[169px] h-[44px] border border-[#dac6b0] text-black/45 font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.4px] uppercase cursor-not-allowed select-none"
+        <Link
+          href={`/portfolio/${wedding.slug}`}
+          className="inline-flex items-center justify-center w-[169px] h-[44px] border border-black text-black font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.4px] uppercase hover:bg-black hover:text-white transition-colors duration-300"
         >
           view wedding
-        </button>
+        </Link>
       </div>
     </article>
   );
@@ -68,14 +67,12 @@ export function PortfolioShowcase() {
             </p>
 
             <div>
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="inline-flex items-center justify-center w-[169px] h-[44px] border border-[#dac6b0] text-black/45 font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.4px] uppercase cursor-not-allowed select-none"
+              <Link
+                href={`/portfolio/${featured.slug}`}
+                className="inline-flex items-center justify-center w-[169px] h-[44px] border border-black text-black font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.4px] uppercase hover:bg-black hover:text-white transition-colors duration-300"
               >
                 view wedding
-              </button>
+              </Link>
             </div>
           </div>
 

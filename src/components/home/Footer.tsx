@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
@@ -6,10 +8,8 @@ export function Footer() {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Portfolio", href: "/portfolio" },
-    { label: "Our Approach", href: "/#approach" },
-    { label: "Testimonials", href: "/#testimonials" },
     { label: "Inquire", href: "/inquire" },
-    { label: "T&C", href: "#terms" },
+    { label: "T&C", href: "/terms-and-conditions" },
   ];
 
   return (
@@ -110,20 +110,21 @@ export function Footer() {
 
             {/* Back to top Button */}
             <div className="hidden md:flex items-center space-x-4 pl-4 border-l border-white/20">
-              <a
-                href="#hero"
-                className="group flex flex-col items-center space-y-2 text-white/70 hover:text-white transition-colors"
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="group flex flex-col items-center space-y-2 text-white/70 hover:text-white transition-colors cursor-pointer focus:outline-none"
                 aria-label="Back to top"
               >
                 <img
                   src="/assets/arrow-up.svg"
                   alt="Up arrow"
-                  className="w-5 h-5 group-hover:-translate-y-1 transition-transform"
+                  className="w-5 h-5 -rotate-90 group-hover:-translate-y-1 transition-transform"
                 />
                 <span className="text-xs uppercase tracking-widest [writing-mode:vertical-lr] rotate-180">
                   back to top
                 </span>
-              </a>
+              </button>
             </div>
           </div>
         </div>

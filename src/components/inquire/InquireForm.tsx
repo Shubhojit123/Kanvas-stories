@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { siteConfig } from "@/config/site";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 
 const COUNTRY_CODES = [
   { code: "IN", flag: "🇮🇳", dial: "+91", label: "India (+91)" },
@@ -45,6 +45,13 @@ export function InquireForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
+  useEffect(() => {
+    if (!showToast) return;
+    const timer = setTimeout(() => setShowToast(false), 4500);
+    return () => clearTimeout(timer);
+  }, [showToast]);
 
   const selectedCountry =
     COUNTRY_CODES.find((c) => c.code === countryCode) ?? COUNTRY_CODES[0];
@@ -93,6 +100,7 @@ export function InquireForm() {
       }
 
       setSubmitted(true);
+      setShowToast(true);
     } catch (err) {
       setSubmitError(
         err instanceof Error
@@ -328,6 +336,33 @@ export function InquireForm() {
           </form>
         )}
       </div>
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 right-6 z-50 max-w-sm bg-black text-white border border-[#dac6b0] px-5 py-4 shadow-2xl flex items-start gap-3 animate-in fade-in slide-in-from-bottom-4 duration-300"
+        >
+          <CheckCircle2 className="w-5 h-5 text-[#dac6b0] shrink-0 mt-0.5" />
+          <div className="flex-1 min-w-0">
+            <p className="font-sans text-[11px] tracking-[2.2px] uppercase text-white">
+              Message Sent
+            </p>
+            <p className="font-baskervville text-[13px] leading-[18px] text-white/80 mt-0.5">
+              Your inquiry has been sent. We&apos;ll be in touch soon.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowToast(false)}
+            aria-label="Close notification"
+            className="text-white/60 hover:text-white transition-colors shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

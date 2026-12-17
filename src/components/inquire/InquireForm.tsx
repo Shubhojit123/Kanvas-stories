@@ -42,6 +42,8 @@ export function InquireForm() {
   const [hearAboutUs, setHearAboutUs] = useState("");
   const [eventDate, setEventDate] = useState("");
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const selectedCountry =
@@ -50,7 +52,7 @@ export function InquireForm() {
   const buildInquirySummary = () => {
     const lines = [
       `Hi Kanvas Stories! New Inquiry from ${firstName} ${lastName}`,
-      `Email: ${email}`,
+      email.trim() ? `Email: ${email.trim()}` : null,
       `Phone: ${selectedCountry.dial} ${phone}`,
       `Event Type: ${eventType}`,
       hearAboutUs ? `Heard About Us: ${hearAboutUs}` : null,
@@ -60,9 +62,46 @@ export function InquireForm() {
     return lines.join("\n");
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitError(null);
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/inquire", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          phone: `${selectedCountry.dial} ${phone.trim()}`,
+          eventType,
+          hearAboutUs,
+          eventDate,
+          message: message.trim(),
+        }),
+      });
+
+      if (!response.ok) {
+        const errData = (await response.json().catch(() => null)) as {
+          error?: string;
+        } | null;
+        throw new Error(errData?.error || "Failed to send inquiry.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Could not send your inquiry right now. Please try again or reach us via WhatsApp."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const labelClass =
@@ -142,15 +181,14 @@ export function InquireForm() {
               </div>
             </div>
 
-            {/* Email */}
+            {/* Email (Optional) */}
             <div>
               <label htmlFor="inquire-email" className={labelClass}>
-                Email <span className="text-[#ea6153]">*</span>
+                Email 
               </label>
               <input
                 id="inquire-email"
                 type="email"
-                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={inputClass}
@@ -271,13 +309,20 @@ export function InquireForm() {
               />
             </div>
 
+            {submitError && (
+              <p className="text-xs font-sans text-[#ea6153] text-center">
+                {submitError}
+              </p>
+            )}
+
             {/* Submit Button */}
             <div className="pt-8 flex justify-center">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center px-[18px] py-[9px] bg-white border border-black font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.24px] uppercase text-black hover:bg-black hover:text-white transition-colors duration-300"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center px-[18px] py-[9px] bg-white border border-black font-sans text-[13px] sm:text-[14px] font-normal tracking-[2.24px] uppercase text-black hover:bg-black hover:text-white transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Message
+                {isSubmitting ? "Sending..." : "Send Message"}
               </button>
             </div>
           </form>

@@ -20,11 +20,17 @@ export default function GalleryPage() {
         <img
           src="/assets/gallery-hero.webp"
           alt="Indian Hindu wedding couple hands during ceremony"
-          className="absolute inset-0 w-full h-full object-cover object-bottom"
+          data-scroll
+          data-scroll-speed="-0.15"
+          className="absolute inset-x-0 -top-[10%] w-full h-[120%] object-cover object-bottom"
         />
         <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-4 pb-8 sm:pb-10 lg:pb-[36px] text-center text-white">
+        <div
+          data-scroll
+          data-scroll-speed="0.05"
+          className="relative z-10 w-full max-w-[1200px] mx-auto px-4 pb-8 sm:pb-10 lg:pb-[36px] text-center text-white"
+        >
           <p className="font-serif text-[20px] sm:text-[28px] lg:text-[34px] font-normal leading-[1.3] lg:leading-[44.2px]">
             Capturing Moments, Crafting Memories
           </p>

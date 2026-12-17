@@ -108,13 +108,24 @@ const column3Photos: GalleryPhoto[] = [
   },
 ];
 
-function GalleryColumn({ photos }: { photos: GalleryPhoto[] }) {
+function GalleryColumn({
+  photos,
+  speed,
+}: {
+  photos: GalleryPhoto[];
+  speed?: string;
+}) {
   return (
-    <div className="flex flex-col gap-[12px]">
+    <div
+      data-scroll={speed ? true : undefined}
+      data-scroll-speed={speed}
+      className="flex flex-col gap-[12px]"
+    >
       {photos.map((photo) => (
         <div
           key={photo.src}
-          className={`w-full overflow-hidden bg-[#432604] ${
+          data-scroll
+          className={`w-full overflow-hidden bg-[#432604] reveal-photo ${
             photo.variant === "tall"
               ? "aspect-[388/480]"
               : "aspect-[388/256]"
@@ -145,8 +156,8 @@ export function EditorialPhotoGrid({
       className={`grid grid-cols-1 md:grid-cols-3 gap-[12px] items-start ${className}`}
     >
       <GalleryColumn photos={column1Photos} />
-      <GalleryColumn photos={column2Photos} />
-      <GalleryColumn photos={column3Photos} />
+      <GalleryColumn photos={column2Photos} speed="0.04" />
+      <GalleryColumn photos={column3Photos} speed="0.08" />
     </section>
   );
 }

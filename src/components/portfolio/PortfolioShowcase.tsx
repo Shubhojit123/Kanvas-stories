@@ -3,7 +3,7 @@ import { weddings, type WeddingPortfolioItem } from "@/data/weddings";
 
 function WeddingCard({ wedding }: { wedding: WeddingPortfolioItem }) {
   return (
-    <article className="flex flex-col">
+    <article data-scroll className="flex flex-col reveal-photo">
       {/* 4:5 Editorial Portrait Image */}
       <div className="block w-full aspect-[4/5] overflow-hidden bg-[#4f2a20] mb-8">
         <img
@@ -53,7 +53,10 @@ export function PortfolioShowcase() {
       <div className="max-w-[1200px] mx-auto px-6 lg:px-0">
         <div className="flex flex-col-reverse lg:flex-row items-start">
           {/* Left Narrative Block */}
-          <div className="w-full lg:w-[600px] lg:pl-[160px] lg:pr-[40px] py-12 sm:py-16 lg:pt-[80px] lg:pb-[105px]">
+          <div
+            data-scroll
+            className="w-full lg:w-[600px] lg:pl-[160px] lg:pr-[40px] py-12 sm:py-16 lg:pt-[80px] lg:pb-[105px] reveal-fade"
+          >
             <h2 className="font-serif text-[30px] sm:text-[34px] font-normal leading-[1.3] uppercase text-black">
               {featured.coupleLine1}
               <br />
@@ -77,7 +80,11 @@ export function PortfolioShowcase() {
           </div>
 
           {/* Right Overlapping Portrait Image (overlaps Hero by 191px on desktop) */}
-          <div className="w-full max-w-[420px] mx-auto lg:mx-0 lg:w-[400px] lg:ml-[40px] mt-10 lg:-mt-[191px] relative z-20 pb-4 lg:pb-12">
+          <div
+            data-scroll
+            data-scroll-speed="0.08"
+            className="w-full max-w-[420px] mx-auto lg:mx-0 lg:w-[400px] lg:ml-[40px] mt-10 lg:-mt-[191px] relative z-20 pb-4 lg:pb-12"
+          >
             <div className="block w-full aspect-[4/5] lg:aspect-[400/609] overflow-hidden bg-[#4f2a20] shadow-xl">
               <img
                 src={featured.coverImage}
@@ -110,7 +117,11 @@ export function PortfolioShowcase() {
           </div>
 
           {/* Right Column */}
-          <div className="lg:pl-[40px] lg:pr-[160px] pt-4 lg:pt-[76px] pb-16 lg:pb-28 flex flex-col">
+          <div
+            data-scroll
+            data-scroll-speed="0.05"
+            className="lg:pl-[40px] lg:pr-[160px] pt-4 lg:pt-[76px] pb-16 lg:pb-28 flex flex-col"
+          >
             {/* Editorial Italic Quote */}
             <blockquote className="mb-14 lg:mb-[150px] lg:pl-[3px]">
               <p className="font-baskervville italic text-[22px] sm:text-[27px] leading-[32.4px] text-[#26211e]">

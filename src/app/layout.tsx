@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -68,7 +69,7 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body className="bg-white text-black antialiased font-sans overflow-x-hidden selection:bg-black selection:text-white">
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

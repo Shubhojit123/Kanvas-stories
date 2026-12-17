@@ -7,18 +7,24 @@ export function HeroSection() {
       className="relative w-full min-h-screen flex flex-col justify-end pb-24 sm:pb-28 overflow-hidden bg-black"
     >
       {/* Background Hero Image */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <img
           src="/assets/hero-banner.webp"
           alt="Where Every Image Tells a Story - Kanvas Stories Jodhpur"
-          className="w-full h-full object-cover object-center"
+          data-scroll
+          data-scroll-speed="-0.18"
+          className="w-full h-[115%] -top-[7%] relative object-cover object-center"
         />
         {/* Subtle Dark Vignette / Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40" />
       </div>
 
       {/* Hero Content Center */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white mb-6 sm:mb-8">
+      <div
+        data-scroll
+        data-scroll-speed="0.06"
+        className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white mb-6 sm:mb-8"
+      >
         {/* Subtitle / Eyebrow */}
         <p className="font-serif text-xl sm:text-2xl md:text-[34px] leading-tight md:leading-[44.2px] font-normal mb-3 sm:mb-4 text-white/95">
           Capturing Moments, Crafting Memories
